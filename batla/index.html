@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بتلة | خلّي الورد يحكي عنّك</title><meta name="description" content="محل ورد في عمّان. صمّم باقة بتلة واختَر الورد والتغليف وبطاقة الإهداء، أو تصفّح باقات جاهزة من 5 دنانير."><link rel="preload" href="hero.webp" as="image"><link rel="stylesheet" href="style.css">
+<body class="home"><header><button class="logo" onclick="home()" aria-label="بتلة، الرئيسية"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 41Q2 39 3 15Q23 19 24 41Q46 39 45 15Q25 19 24 41M13 18Q14 10 24 4Q34 10 35 18M24 40V10M24 30L15 13M24 30L33 13"/></svg>بَتْلة</button><nav><button class="on" onclick="home()">الرئيسية</button><button onclick="edit()">صمّم باقتك</button><button onclick="gallery()">باقات جاهزة</button></nav><div class="actions"><button onclick="favorites()" aria-label="المفضلة" data-i="heart"></button><button onclick="basket()" aria-label="السلة" id="bag"></button></div></header>
+<div id="home">
+<div class="hero">
+<img class="cover" src="hero.webp" alt="باقة ورد جوري وفاوانيا وردية مغلّفة بشريط توتي" fetchpriority="high">
+<img class="cover mint" src="mint.webp" alt="هدرانج أزرق مع الجوري الخوخي والأقحوان">
+<div class="pitch">
+<div class="eyebrow"><span></span> بَتْلة للزهور · عمّان</div>
+<h1>خلّي الورد<br><em>يحكي عنّك</em></h1>
+<p>في بَتْلة، بننسّق باقتك بإيدينا وعلى ذوقك، من أوّل وردة لآخر كلمة على بطاقة الإهداء.</p>
+<div class="calls"><button class="primary" onclick="edit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM20 2v5M17.5 4.5h5M4 17v4M2 19h4"/></svg>صمّم باقتك</button><button onclick="gallery()">تصفّح الباقات</button></div>
+<div id="slides"><button aria-label="باقة وردية" aria-pressed="true" onclick="slide(0)"></button><button aria-label="باقة نسيم البحر" aria-pressed="false" onclick="slide(1)"></button></div></div></div>
+<div class="collection">
+<div class="headline"><h2>اختيارات بَتْلة</h2><button onclick="gallery()">عرض كل الباقات</button></div>
+<div id="filters"></div><div id="featured"></div>
+</div>
+<div class="customBanner"><div><h2>كل وردة بتفرق.</h2><p>جرّب 12 نوع ورد، ولفّ الباقة وشوفها من كل زاوية قبل ما تختار.</p><button class="primary" onclick="edit()">جرّب المصمّم</button></div><canvas width="460" height="520" id="sample"></canvas></div>
+<div class="shopFoot"><b>بَتْلة للزهور</b><span>استلام من المحل أو توصيل داخل عمّان</span><button onclick="edit()">صمّم باقتك</button></div>
+</div>
+<div id="catalog">
+<div class="catalogHead"><div><h1>باقات جاهزة</h1><p>اختَر باقة مثل ما هي، أو غيّر تفاصيلها على ذوقك.</p></div><button class="primary" onclick="edit()">صمّم باقتك</button></div>
+<div class="catalogControls">
+<input id="find" type="search" aria-label="البحث عن باقة أو وردة" placeholder="باقة أو وردة" oninput="catalog()">
+<select id="occasion" aria-label="المناسبة" onchange="catalog()"><option value="">كل المناسبات</option><option>حب</option><option>تهنئة</option><option>شكر</option><option>عيد ميلاد</option></select>
+<select id="maxCost" aria-label="الميزانية" onchange="catalog()"><option value="">كل الأسعار</option><option value="10">حتى 10 د.أ</option><option value="15">حتى 15 د.أ</option><option value="20">حتى 20 د.أ</option><option value="30">حتى 30 د.أ</option></select>
+<select id="sort" aria-label="الترتيب" onchange="catalog()"><option value="">اختيارات بتلة</option><option value="1">الأقل سعراً</option><option value="-1">الأعلى سعراً</option></select>
+</div>
+<div class="resultBar"><p id="matches" role="status"></p><button onclick="gallery()">مسح الفلاتر</button></div>
+<div id="results"></div></div>
+<main id="studio"><section><div id="work"><div class="intro"><h1>صمّم باقتك</h1><button class="deal" onclick="gallery(10)">باقات من 5 د.أ</button></div><p>اختر تفاصيل باقتك وشاهدها تتشكّل أمامك.</p><div id="tabs"></div><div id="extras"></div><div id="options"></div></div>
+<footer><div><small>المجموع</small><strong id="price" aria-live="polite"></strong></div><button class="primary" id="add" onclick="add()"></button></footer></section>
+<aside><div class="shadow"></div><i></i><i></i><i></i><canvas id="view" tabindex="0" aria-label="معاينة الباقة، اسحب للتدوير أو استخدم مفاتيح الاتجاهات"></canvas>
+<div class="tools"><button id="fav" onclick="save()" aria-label="حفظ في المفضلة" data-i="heart"></button><button data-i="download" onclick="downloadDesign()" aria-label="تنزيل صورة الباقة" title="تنزيل صورة الباقة"></button><button data-i="expand" aria-label="تكبير المعاينة" onclick="expand()"></button></div>
+<div class="badge" id="count"></div><div class="rotate"><button onclick="turn()" id="spin"></button></div><div class="zoom"><button onclick="scaleBy(.13)" aria-label="تقريب">+</button><button onclick="resetView()" aria-label="إعادة ضبط العرض" data-i="reset"></button><button onclick="scaleBy(-.13)" aria-label="إبعاد">−</button></div></aside></main>
+<dialog><button class="close" aria-label="إغلاق" onclick="modal.close()">×</button><div id="content"></div></dialog><div id="toast" role="status"></div>
+<script src="app.js"></script><script src="shop.js"></script><script src="scene.js"></script><script src="home.js"></script></body></html>
