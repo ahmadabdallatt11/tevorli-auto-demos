@@ -27,9 +27,9 @@ nav .on:after{content:'';position:absolute;bottom:14px;width:75%;height:2px;back
 .pitch{margin-right:8%;width:33%;padding:38px 0;animation:appear .65s ease-out both}
 .eyebrow{font-size:15px;color:#83203e;font-weight:bold;display:flex;align-items:center;gap:12px}
 .eyebrow span{width:34px;height:1px;background:currentColor}
-.pitch h1{font:clamp(66px,6.45vw,115px)/1.12 n;margin:22px 0 12px;color:#52152a}
+.pitch h1{font:clamp(55px,5.4vw,96px)/1.12 n;margin:22px 0 12px;color:#52152a}
 .pitch em{color:#ad184d;font-style:normal}
-.pitch p{font-size:clamp(16px,1.29vw,22px);max-width:25em;color:#542633;line-height:1.95;text-wrap:pretty}
+.pitch p{font-size:clamp(15px,1.15vw,18px);max-width:25em;color:#542633;line-height:1.95;text-wrap:pretty}
 .calls{display:flex;gap:14px;margin-top:28px}
 .calls button{font-weight:bold;font-size:clamp(15px,1.15vw,20px);min-height:56px;padding:12px clamp(16px,2.1vw,38px);white-space:nowrap;border-radius:50px;width:auto}
 .calls button:first-child{box-shadow:0 8px 22px #890f3430;background:linear-gradient(110deg,#94113d,#b91754)}
@@ -69,8 +69,8 @@ nav .on:after{content:'';position:absolute;bottom:14px;width:75%;height:2px;back
  .cover{width:100%;height:min(87vw,475px);object-position:0 35%}
  .hero:after{height:min(87vw,475px);background:linear-gradient(transparent 68%,#fbd0cf 100%)}
  .pitch{margin:0 auto;width:94%;text-align:center;position:relative;padding:0 0 32px;max-width:500px}
- .pitch h1{font-size:clamp(38px,9.8vw,56px);line-height:1.45;margin:5px 0}.pitch h1 br{display:none}.pitch h1 em:before{content:' '}
- .pitch p{font-size:15px;line-height:1.85;margin:auto;max-width:92%;text-wrap:balance}
+ .pitch h1{font-size:clamp(38px,9.8vw,56px);line-height:1.45;margin:5px 0}.pitch h1 br{display:none}
+ .pitch p{font-size:14px;line-height:1.65;margin:auto;max-width:92%;text-wrap:balance}
  .eyebrow,.calls{justify-content:center}.eyebrow{font-size:13px}.eyebrow:after{content:'';height:1px;background:currentColor;width:34px}
  .calls{gap:10px;margin-top:18px}.calls button{font-size:14px;min-height:49px;padding:9px 19px}
  .collection{padding:30px 4% 44px}.headline h2{font-size:30px}.headline button{font-size:13px}
