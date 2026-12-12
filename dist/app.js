@@ -29,6 +29,7 @@ try{saved=JSON.parse(localStorage.batla||'[]')}catch{}
 const total=x=>x.q.reduce((a,b)=>a+b,0),cost=x=>x.q.reduce((a,b,i)=>a+b*prices[i],0)+[3,5,4][x.wrap]+(x.msg.trim()?1:0),money=n=>n.toFixed(2)+' د.أ',esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),match=()=>saved.findIndex(x=>JSON.stringify(x)===JSON.stringify({...d,msg:''}))
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').className='show';timer=setTimeout(()=>$('#toast').className='',2300)}
 function info(){
+ if(window.recolor)recolor();
  $('#price').textContent=money(total(d)?cost(d):0);$('#count').innerHTML=icon('flower')+(total(d)===1?'وردة واحدة':total(d)===2?'وردتان':total(d)+(total(d)>=3&&total(d)<=10?' وردات':' وردة'))
  $('#bag').innerHTML=icon('bag')+'<b>'+cart.length+'</b>';$('#fav').classList.toggle('active',match()>=0);$('#add').innerHTML=icon('bag')+'أضف إلى السلة';draw()
 }
@@ -36,7 +37,7 @@ function choices(key,title,labels,swatches){
 return '<h3>'+title+(swatches?' · '+labels[d[key]]:'')+'</h3><div class="row">'+labels.map((l,i)=>`<button aria-label="${l}" title="${l}" aria-pressed="${d[key]==i}" class="${swatches?'swatch':'choice'} ${d[key]==i?'selected':''}" style="background-color:${swatches?.[i]||''}" onclick="pick('${key}',${i})">${swatches?'':l}</button>`).join('')+'</div>'}
 function pick(k,i){d[k]=i;render()}
 function amount(i,v){if(v>0&&total(d)>=35)return toast('الحد الأعلى 35 وردة');if(d.q[i]+v<0)return;d.q[i]+=v;render()}
-function edit(x){if(x){d=structuredClone(x);resetView()}modal.close();tab=0;render();$('#work').scrollTop=0}
+function edit(x){openStudio();if(x){d=structuredClone(x);resetView()}modal.close();tab=0;render();$('#work').scrollTop=0}
 function switchTab(i){tab=i;render();$('#work').scrollTop=0}
 function render(){
  $('#tabs').innerHTML=['الورد','التغليف','البطاقة'].map((t,i)=>`<button class="${tab===i?'on':''}" onclick="switchTab(${i})">${icon(['flower','wrap','card'][i])}${t}</button>`).join('')
@@ -50,7 +51,7 @@ function show(title,body,items=[]){$('#content').innerHTML='<h2>'+title+'</h2>'+
 const thumb='<canvas width="420" height="480"></canvas>'
 function gallery(limit=Infinity){
  const matches=sets.map(([name,x],i)=>({name,x,i})).filter(o=>cost(o.x)<=limit).sort((a,b)=>cost(a.x)-cost(b.x))
- show('باقات جاهزة','<div class="budgets">'+[Infinity,10,15,20].map(v=>`<button class="choice ${limit===v?'selected':''}" onclick="gallery(${v})">${v===Infinity?'الكل':'حتى '+v+' د.أ'}</button>`).join('')+'</div><p class="hint">'+matches.length+' باقة · السعر يشمل التغليف، والبطاقة والتوصيل اختياريان</p><div class="grid">'+matches.map(({name,x,i})=>`<button class="preset" onclick="edit(sets[${i}][1])">${thumb}<b>${name}</b><small>${total(x)===1?'وردة واحدة':total(x)===2?'وردتان':total(x)+(total(x)<=10?' وردات':' وردة')}</small><strong>${money(cost(x))}</strong><span class="secondary">اختر وعدّل</span></button>`).join('')+'</div>',matches.map(o=>o.x))
+ show('باقات جاهزة','<div class="budgets">'+[Infinity,10,15,20].map(v=>`<button class="choice ${limit===v?'selected':''}" data-limit="${v}" onclick="gallery(${v})">${v===Infinity?'الكل':'حتى '+v+' د.أ'}</button>`).join('')+'</div><p class="hint">'+matches.length+' باقة · السعر يشمل التغليف، والبطاقة والتوصيل اختياريان</p><div class="grid">'+matches.map(({name,x,i})=>`<button class="preset" onclick="edit(sets[${i}][1])">${thumb}<b>${name}</b><small>${total(x)===1?'وردة واحدة':total(x)===2?'وردتان':total(x)+(total(x)<=10?' وردات':' وردة')}</small><strong>${money(cost(x))}</strong><span class="secondary">اختر وعدّل</span></button>`).join('')+'</div>',matches.map(o=>o.x))
 }
 function persist(){try{localStorage.batla=JSON.stringify(saved)}catch{}}
 function save(){if(!total(d))return toast('اختر وردة أولاً');let i=match();if(i<0)saved.push(structuredClone({...d,msg:''}));else saved.splice(i,1);persist();info();toast(i<0?'حفظنا التصميم بدون نص الرسالة':'أزلنا الباقة من المفضلة')}
@@ -61,5 +62,5 @@ function add(){if(!total(d))return toast('اختر وردة أولاً');cart.pu
 function checkout(){
 let today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Amman'}).format(new Date())
 show('إتمام الطلب',`<p>طلب تجريبي فقط. استخدم بيانات افتراضية، لن يتم إرسالها أو خصم أي مبلغ.</p><form id="order" autocomplete="off"><label>الاسم<input required pattern=".*\\S.*" maxlength="60"></label><label>رقم الهاتف<input type="tel" required pattern="[0-9]{9,15}" placeholder="0790000000"></label><label>طريقة الاستلام<select onchange="$('#address').hidden=!this.selectedIndex;$('#loc').required=!!this.selectedIndex;$('#due').textContent=money(sum()+3*this.selectedIndex)"><option>استلام من المحل · مجاناً</option><option>توصيل داخل عمّان · 3 د.أ</option></select></label><label hidden id="address">العنوان<input id="loc" pattern=".*\\S.*"></label><label>التاريخ<input type="date" required min="${today}" value="${today}"></label><strong id="due" class="summary">${money(sum())}</strong><button class="primary">تأكيد الطلب التجريبي</button></form>`)
- $('#order').onsubmit=e=>{e.preventDefault();show('اكتملت تجربة الطلب','<p>قيمة الطلب '+$('#due').textContent+' · لم يُرسل أي طلب للمحل.</p><br><button class="primary" onclick="modal.close()">العودة إلى المصمّم</button>');cart=[];info()}
+ $('#order').onsubmit=e=>{e.preventDefault();show('اكتملت تجربة الطلب','<p>قيمة الطلب '+$('#due').textContent+' · لم يُرسل أي طلب للمحل.</p><br><button class="primary" onclick="edit()">العودة إلى المصمّم</button>');cart=[];info()}
 }

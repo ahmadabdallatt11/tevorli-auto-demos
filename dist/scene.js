@@ -95,7 +95,7 @@ function downloadDesign(){
  g.font='32px a';g.fillText($('#count').textContent+'   ·   '+money(cost(d)),540,1192)
  const link=document.createElement('a');link.download='Batla.png';link.href=c.toDataURL();link.click()
 }
-function draw(){if(!ready)return;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>paint(view,d,angle,zoom,tilt))}
+function draw(){if(!ready||!view.width)return;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>paint(view,d,angle,zoom,tilt))}
 function resize(){let r=view.getBoundingClientRect(),p=Math.min(devicePixelRatio||1,2);view.width=r.width*p;view.height=r.height*p;draw()}
 new ResizeObserver(resize).observe(view)
 function expand(){$('aside').classList.toggle('big');$('.tools button:last-child').innerHTML=$('aside').classList.contains('big')?'×':icon('expand')}
@@ -109,4 +109,4 @@ view.onlostpointercapture=()=>drag=null
 view.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();angle+=e.key==='ArrowLeft'?.2:-.2;draw()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('aside.big'))expand()})
 stop();render()
-Promise.all(imgs.map(im=>im.decode())).then(()=>{ready=true;resize();if(modal.open&&$(".preset"))gallery()})
+Promise.all(imgs.map(im=>im.decode())).then(()=>{ready=true;resize();paintPicks();if(modal.open&&$(".preset"))gallery(Number($(".budgets .selected").dataset.limit))})
