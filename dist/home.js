@@ -1,5 +1,5 @@
 const moods=[
- ['اختياراتنا',[20,17,18,19]],['حتى 10 د.أ',[0,3,5,7]],['للحُب',[19,16,8,5]],['للتهنئة',[17,15,13,12]],['للشكر',[6,9,10,21]]
+ ['اختياراتنا',[28,22,27,29]],['حتى 10 د.أ',[0,23,25,26]],['للحُب',[19,27,8,5]],['للتهنئة',[17,15,31,30]],['للشكر',[34,9,24,21]]
 ]
 const backgrounds=['#f5cad5','#f6e2bd','#e0d4f4','#efc6c2','#c8e4d5','#f5d3bc']
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -14,9 +14,12 @@ function openStudio(){
 }
 function route(){
  const studio=location.hash==='#studio'
- document.body.classList.toggle('home',!studio)
- document.title=studio?'بتلة | صمّم باقتك':'بتلة | خلّي الورد يحكي عنّك'
- document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===Number(studio));if(i===Number(studio))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
+ const browsing=location.hash==='#bouquets'
+ document.body.classList.toggle('home',!studio&&!browsing)
+ document.body.classList.toggle('browsing',browsing)
+ if(browsing)catalog()
+ document.title=browsing?'بتلة | باقات جاهزة':studio?'بتلة | صمّم باقتك':'بتلة | خلّي الورد يحكي عنّك'
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===(browsing?2:Number(studio)));if(i===(browsing?2:Number(studio)))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
  if(modal.open)modal.close()
  if(!studio){stop();if($('aside.big'))expand()}
  window.scrollTo(0,0)
@@ -24,8 +27,8 @@ function route(){
 }
 window.addEventListener('hashchange',route)
 function recolor(){
- const flowerTone=['#f5bac9','#e7ded2','#efa2aa','#ffdb83','#d3b5ee','#ffbdac']
- const accents=['#a62150','#805438','#a01938','#965216','#723897','#ae3828']
+ const flowerTone=['#f5bac9','#e7ded2','#efa2aa','#ffdb83','#d3b5ee','#ffbdac','#fae8ad','#ffb07e','#98bfea','#ffa9d1','#c786e5','#c57792']
+ const accents=['#a62150','#805438','#a01938','#965216','#723897','#ae3828','#806217','#ac4817','#295385','#a23568','#653382','#751439']
  const sum=total(d)||1
  const mixture=[1,3,5].map(i=>Math.round(d.q.reduce((v,q,j)=>v+q*parseInt(flowerTone[j].slice(i,i+2),16),0)/sum))
  const color=total(d)?'rgb('+mixture.join(',')+')':'#efd6df'
@@ -35,6 +38,7 @@ function recolor(){
  studio.style.setProperty('--paper',colors[d.paper])
 }
 function paintPicks(){
+ if(ready)paint($("#sample"),sets[30][1],0,1,0)
  if(!ready)return
  document.querySelectorAll('#featured canvas').forEach(c=>paint(c,sets[+c.dataset.set][1],0,1,0))
 }
