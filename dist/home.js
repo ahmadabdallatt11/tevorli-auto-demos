@@ -18,7 +18,7 @@ function route(){
  document.body.classList.toggle('home',!studio&&!browsing)
  document.body.classList.toggle('browsing',browsing)
  if(browsing)catalog()
- document.title=browsing?'بتلة | باقات جاهزة':studio?'بتلة | صمّم باقتك':'بتلة | خلّي الورد يحكي عنّك'
+ document.title=browsing?'بتلة | باقات جاهزة':studio?'بتلة | صمّم باقتك':'بتلة | قولها بالورد'
  document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===(browsing?2:Number(studio)));if(i===(browsing?2:Number(studio)))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})
  if(modal.open)modal.close()
  if(!studio){stop();if($('aside.big'))expand()}

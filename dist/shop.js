@@ -73,7 +73,7 @@ function quickAdd(i){
 function slide(i){
  $('.hero').classList.toggle('fresh',!!i)
  document.querySelectorAll('#slides button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
- $('.pitch h1').innerHTML=i?'هديّة على<br><em>ذوقك إنت</em>':'خلّي الورد<br><em>يحكي عنّك</em>'
- $('.pitch p').textContent=i?'اخلط الهدرانج الأزرق مع الجوري الخوخي والأقحوان. جرّب باقة نسيم البحر وعدّلها على ذوقك.':'في بَتْلة، بننسّق باقتك بإيدينا وعلى ذوقك، من أوّل وردة لآخر كلمة على بطاقة الإهداء.'
+ $('.pitch h1').innerHTML=i?'هديّة <em>على ذوقك</em>':'قولها <em>بالورد</em>'
+ $('.pitch p').textContent=i?'جرّب باقة نسيم البحر وعدّلها على ذوقك.':'إنت بتختار الورد، وإحنا بننسّق الباقة.'
  $('.calls button').onclick=()=>i?edit(sets[22][1]):edit()
 }
